@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand rig — Preview</title>
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#eef1f6;color:#1d1e24;padding:16px;max-width:1300px;margin:auto}
+h1{font-size:20px;margin:0 0 10px}
+.small{color:#5a6572;font-size:13px;margin:0 0 14px}
+a{color:#2b5fd9}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+label{font-size:13px;color:#5a6572}
+button{font:inherit;font-size:13px;color:inherit;background:#fff;border:1px solid #c5ccd8;border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover{background:#dfe6f2}
+button.on{background:#2b5fd9;border-color:#2b5fd9;color:#fff}
+.stageWrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-bottom:18px}
+.stageBox{background:#fff;border:1px solid #dfe3ec;border-radius:14px;overflow:hidden;flex:0 0 340px;max-width:100%}
+.stageBox svg{display:block;width:100%;height:auto;background:linear-gradient(160deg,#eef0ff,#fff3ea)}
+.stageSide{flex:1;min-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dfe3ec;border-radius:12px;overflow:hidden}
+.card svg{display:block;width:100%;height:auto;background:linear-gradient(160deg,#eef0ff,#fff3ea)}
+.cap{padding:8px 12px;border-top:1px solid #e7ebf3;font-size:13px;font-weight:600}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:#5a6572;margin:18px 0 8px}
+</style></head><body>
+<h1>Hand rig (rigs/hand.js) — Preview</h1>
+<p class="small">Shared hand skeleton module (close-up prop/actor + adult character hands). Only loads <code>rigs/hand.js</code>.<br>
+<a href="reference_adult_preview.html">Rig reference_adult</a> · <a href="reference_adult_side_preview.html">Rig reference_adult_side</a> · <a href="hand_preview.html">Hand rig</a> · <a href="man_hair_preview.html">Man hair</a> · <a href="woman_hair_preview.html">Woman hair</a> · <a href="adults_preview.html">Adult</a> · <a href="kids_preview.html">Kid</a> · <a href="../backgrounds/park_preview.html">Backgrounds</a></p>
+
+<div class="stageWrap">
+  <div class="stageBox"><svg id="stage" viewBox="0 0 400 490"></svg></div>
+  <div class="stageSide">
+    <h2>Close-up stage (animated actor)</h2>
+    <div class="row" id="poseBtns"></div>
+    <div class="row">
+      <button id="btnFront" class="on">Front (palm)</button>
+      <button id="btnBack">Back (nails)</button>
+      <label><input type="checkbox" id="bones"> Skeleton</label>
+    </div>
+    <div class="row">
+      <label>Animation
+        <select id="animSel">
+          <option value="auto">auto (pose default)</option>
+          <option value="breathe">breathe</option>
+          <option value="wave">wave</option>
+          <option value="wiggle">wiggle</option>
+          <option value="wrist">wrist sway</option>
+          <option value="none">none</option>
+        </select>
+      </label>
+      <label>Speed <input type="range" id="speed" min="2" max="20" value="8"></label>
+      <label>Wrist <input type="range" id="wrist" min="-45" max="45" value="0"></label>
+      <label><input type="checkbox" id="auto"> Auto play</label>
+    </div>
+    <p class="small">Pose changes interpolate smoothly (joint params). Try <b>bottle</b> + <b>wiggle</b>, or <b>thumb</b>/<b>thumbsUp</b> + <b>wiggle</b>.</p>
+  </div>
+</div>
+
+<h2>All poses</h2>
+<div class="grid" id="grid"></div>
+
+<script src="rigs/hand.js"></script>
+<script>
+const H=Assets.rigs.hand;
+const order=['open','relax','closed','wave','grip','bottle','pinch','thumb','peace','point','ok','thumbsUp','thumbsDown','punch','punchLeft','rock','callMe'];
+const LABEL={open:'Open',relax:'Relax (down)',closed:'Closed / hips',wave:'Wave (animated)',grip:'Grip',bottle:'Holding bottle',pinch:'Pinch',thumb:'Thumb up',peace:'Peace',point:'Point',ok:'OK',thumbsUp:'Thumbs up',thumbsDown:'Thumbs down',punch:'Punch right',punchLeft:'Punch left',rock:'Rock',callMe:'Call me'};
+const poses=order.filter(k=>H.POSES[k]);
+const $=id=>document.getElementById(id);
+
+/* ---- interactive stage actor ---- */
+const stageSvg=$('stage');
+const actor=H.makeActor({x:200,y:380,scale:.88});
+let currentPose='open', sideView='front';
+const poseBtns={};
+poses.forEach(p=>{
+  const b=document.createElement('button');
+  b.textContent=LABEL[p]||p;b.dataset.pose=p;
+  b.onclick=()=>{currentPose=p;autoSince=0;syncPoseBtns();};
+  $('poseBtns').append(b);poseBtns[p]=b;
+});
+function syncPoseBtns(){for(const p in poseBtns)poseBtns[p].classList.toggle('on',p===currentPose);}
+syncPoseBtns();
+$('btnFront').onclick=()=>{sideView='front';$('btnFront').classList.add('on');$('btnBack').classList.remove('on');rebuildCards();};
+$('btnBack').onclick=()=>{sideView='back';$('btnBack').classList.add('on');$('btnFront').classList.remove('on');rebuildCards();};
+
+/* ---- pose cards (centered; only wave card animates) ---- */
+const cards=poses.map((pose,i)=>{
+  const d=document.createElement('div');d.className='card';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 400 490');
+  const cap=document.createElement('div');cap.className='cap';cap.textContent=LABEL[pose]||pose;
+  d.append(svg,cap);$('grid').append(d);
+  return {svg,pose,i,key:null,cx:0,cy:0,base:''};
+});
+function centerInto(svg,raw){
+  svg.innerHTML=raw;
+  const bb=svg.getBBox();
+  return {cx:200-(bb.x+bb.width/2),cy:245-(bb.y+bb.height/2)};
+}
+function cardRaw(c,t){
+  return H.drawHand({x:200,y:360,scale:.95,pose:c.pose,t,phase:c.i*.7,view:sideView,nails:sideView==='back',bones:$('bones').checked});
+}
+function rebuildCards(){
+  for(const c of cards){
+    const key=c.pose+'|'+sideView+'|'+$('bones').checked;
+    if(c.key===key)continue;
+    const raw=cardRaw(c,.4);
+    const cen=centerInto(c.svg,raw);
+    c.cx=cen.cx;c.cy=cen.cy;c.key=key;
+    if(c.pose!=='wave')c.svg.innerHTML='<g transform="translate('+c.cx.toFixed(1)+' '+c.cy.toFixed(1)+')">'+raw+'</g>';
+  }
+}
+$('bones').onchange=rebuildCards;
+rebuildCards();
+
+let last=performance.now(), autoSince=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(Math.max((now-last)/1000,0),.05);last=now;autoSince+=dt;
+  /* stage actor */
+  const animVal=$('animSel').value;
+  actor.S.pose=currentPose;
+  actor.S.anim=animVal==='auto'?null:animVal;
+  actor.S.view=sideView;
+  actor.S.nails=sideView==='back';
+  actor.S.bones=$('bones').checked;
+  actor.S.speed=+$('speed').value;
+  actor.S.wrist=+$('wrist').value;
+  actor.step(dt);
+  const raw=actor.draw();
+  /* fixed framing (no bbox re-centering, which made the forearm slide when the wrist moved);
+     only shift for the sideways poses, based on the smoothed pose rotation */
+  const side=Math.sin((actor.f.fr.rot||0)*Math.PI/180);
+  const tx=-side*60, ty=-Math.abs(side)*100;
+  stageSvg.innerHTML='<g transform="translate('+tx.toFixed(1)+' '+ty.toFixed(1)+')">'+raw+'</g>';
+  if($('auto').checked && autoSince>1.6){
+    autoSince=0;
+    const idx=poses.indexOf(currentPose);
+    currentPose=poses[(idx+1)%poses.length];
+    syncPoseBtns();
+  }
+  /* animated wave card only */
+  const t=now/1000;
+  for(const c of cards){
+    if(c.pose!=='wave'||c.key!==(c.pose+'|'+sideView+'|'+$('bones').checked))continue;
+    const r=cardRaw(c,t);
+    c.svg.innerHTML='<g transform="translate('+c.cx.toFixed(1)+' '+c.cy.toFixed(1)+')">'+r+'</g>';
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

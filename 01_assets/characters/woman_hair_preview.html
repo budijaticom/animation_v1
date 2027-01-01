@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>woman_hair — Preview</title>
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#eef1f6;color:#1d1e24;padding:16px;max-width:1300px;margin:auto}
+h1{font-size:20px;margin:0 0 10px}
+.small{color:#5a6572;font-size:13px;margin:0 0 14px}
+a{color:#2b5fd9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dfe3ec;border-radius:14px;overflow:hidden}
+.card svg{display:block;width:100%;height:auto;background:linear-gradient(160deg,#eef0ff,#fff3ea)}
+.card .cap{padding:8px 12px;font-size:13px;color:#2a3341;display:flex;justify-content:space-between}
+.card .cap code{color:#5a6572}
+</style></head><body>
+<h1>woman_hair — hairstyle variants (rigs/woman_hair.js)</h1>
+<p class="small">Each variant on the reference_adult head (face + ear + neck) with <code>gender:'female'</code>. Hair colors follow the rig palette.
+<br><a href="adults_preview.html">Adult</a> · <a href="kids_preview.html">Kid</a> · <a href="man_hair_preview.html">Man hair</a> · <a href="reference_adult_preview.html">Rig reference_adult</a> · <a href="reference_adult_side_preview.html">Rig reference_adult_side</a> · <a href="hand_preview.html">Hand rig</a> · <a href="../backgrounds/park_preview.html">Backgrounds</a> · <a href="../props/nature_preview.html">Nature</a></p>
+<div id="root" class="grid"></div>
+<script src="../lib/engine.js"></script>
+<script src="rigs/hand.js"></script>
+<script src="rigs/man_hair.js"></script>
+<script src="rigs/woman_hair.js"></script>
+<script src="rigs/reference_adult.js"></script>
+<script>
+(function(){
+  const root=document.getElementById('root');
+  const names=(Assets.rigs.woman_hair&&Assets.rigs.woman_hair.NAMES)||[];
+  for(const name of names){
+    const A=Assets.rigs.reference_adult.make({}, {gender:'female',hair:name});
+    A.S.mood='senang';A.step(0.02);A.f.blink=false;
+    const art=A.draw(A.f);
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML='<svg viewBox="105 90 210 290" xmlns="http://www.w3.org/2000/svg"><rect x="-100" y="-100" width="800" height="1200" fill="none"/>'+art+'</svg>'
+      +'<div class="cap"><b>'+name+'</b><code>features.hair</code></div>';
+    root.append(card);
+  }
+})();
+</script>
+</body></html>

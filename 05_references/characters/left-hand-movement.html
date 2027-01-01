@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Left hand skeleton rig</title>
+<meta name="claude:search" content="An animated SVG left hand driven by a skeleton rig. Switch between front and back views, tap gestures such as open, fist, wave, thumb up, peace, point and OK, and toggle the skin or bones.">
+<style>
+:root{--bg:#f4f1ec;--fg:#23201d;--card:#fff;--line:#d8d1c7;--accent:#2f6fed;--bg1:#e9e4ff;--bg2:#ffe9e0}
+@media (prefers-color-scheme:dark){:root{--bg:#171615;--fg:#eee9e2;--card:#222120;--line:#3a3734;--accent:#7aa5ff;--bg1:#2b2747;--bg2:#46302f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{font-size:18px;margin:0 0 10px}
+svg{display:block;width:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2));border-radius:18px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+button{font:inherit;color:inherit;background:var(--card);border:0;border-radius:8px;padding:6px 11px;cursor:pointer}
+button[aria-pressed="true"]{background:linear-gradient(135deg,#7b5cff,#ff7a8a);color:#fff}
+label{margin-right:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Left hand</h1>
+<div class="row" style="margin:0 0 10px"><button id="front" aria-pressed="true">Front (palm)</button><button id="back" aria-pressed="false">Back</button></div>
+<svg id="stage" viewBox="0 0 400 490" role="img" aria-label="Animated left hand"></svg>
+<div class="row" id="buttons"></div>
+<div class="row">
+  <label><input type="checkbox" id="skin" checked> Skin</label>
+  <label><input type="checkbox" id="bones"> Skeleton</label>
+  <label><input type="checkbox" id="auto"> Auto play</label>
+  <label>Speed <input type="range" id="speed" min="2" max="20" value="8"></label>
+</div>
+</main>
+<script>
+"use strict";
+const RAD = Math.PI / 180;
+const TIP = "#ffd9b8", MID = "#f6b48c", DEEP = "#e2876a", SHADE = "#9c3f3a", WRIST = [200, 345];
+
+// ---------- SKELETON (bone lengths, widths, base joints) ----------
+// Angles: 0 = up, positive = clockwise.
+const FINGERS = {
+  index:  { base:[162,235], len:[55,36,28], w:[36,32,28] },
+  middle: { base:[198,226], len:[62,41,30], w:[37,33,29] },
+  ring:   { base:[234,234], len:[57,38,29], w:[35,31,27] },
+  pinky:  { base:[266,251], len:[43,30,25], w:[30,27,24] }
+};
+const THUMB = { base:[172,318], len:[50,37,29], w:[50,38,31] };
+const NAMES = Object.keys(FINGERS);
+
+// ---------- POSES ----------
+// finger: [spread, curl 0..1, sideways bend per joint]
+// thumb : [angle1, angle2, angle3]   rot : whole-hand rotation
+const open = [-9,0,0], openM = [0,0,0], openR = [9,0,0], openP = [19,0,0];
+const fold = s => [s,1,0];
+const fist = { index:fold(-3), middle:fold(0), ring:fold(3), pinky:fold(6) };
+const FIST_THUMB = [-18,42,72];
+const POSES = {
+  open:       { index:open, middle:openM, ring:openR, pinky:openP, thumb:[-55,-42,-35], rot:0 },
+  closed:     { ...fist, thumb:FIST_THUMB, rot:0 },
+  wave:       { index:open, middle:openM, ring:openR, pinky:openP, thumb:[-55,-42,-35], rot:0 },
+  thumbsUp:   { ...fist, thumb:[-68,-88,-92], rot:90 },
+  thumbsDown: { ...fist, thumb:[-68,-88,-92], rot:-90 },
+  peace:      { index:[-15,0,0], middle:[12,0,0], ring:fold(3), pinky:fold(6), thumb:[-15,48,80], rot:0 },
+  point:      { index:[-3,0,0], middle:fold(0), ring:fold(3), pinky:fold(6), thumb:FIST_THUMB, rot:0 },
+  ok:         { index:[-22,.29,-47], middle:[2,0,0], ring:[13,0,0], pinky:[24,0,0], thumb:[-50,-30,0], rot:0 },
+  rock:       { index:[-10,0,0], middle:fold(0), ring:fold(3), pinky:[20,0,0], thumb:[-15,48,80], rot:0 },
+  callMe:     { index:fold(-3), middle:fold(0), ring:fold(3), pinky:[36,0,0], thumb:[-70,-70,-68], rot:0 }
+};
+
+// ---------- FORWARD KINEMATICS ----------
+function fingerJoints(f, [spread, curl, bend]) {
+  const pts = [f.base.slice()];
+  let flex = 0, side = spread, [x, y] = f.base;
+  [88,100,68].forEach((max, i) => {
+    flex += max * curl;          // bend toward the viewer (depth)
+    side += bend;                // bend inside the screen plane
+    const l = f.len[i] * Math.cos(flex * RAD);   // foreshortening
+    x += Math.sin(side * RAD) * l;
+    y -= Math.cos(side * RAD) * l;
+    pts.push([x, y]);
+  });
+  return pts;
+}
+function thumbJoints(angles) {
+  const pts = [THUMB.base.slice()];
+  let [x, y] = THUMB.base;
+  angles.forEach((a, i) => {
+    x += Math.sin(a * RAD) * THUMB.len[i];
+    y -= Math.cos(a * RAD) * THUMB.len[i];
+    pts.push([x, y]);
+  });
+  return pts;
+}
+
+// ---------- INVERSE KINEMATICS (OK sign: thumb tip meets index tip) ----------
+(function solvePinch() {
+  const goal = fingerJoints(FINGERS.index, POSES.ok.index)[3];
+  const a = POSES.ok.thumb.slice();
+  const dist = () => { const t = thumbJoints(a)[3]; return Math.hypot(t[0]-goal[0], t[1]-goal[1]); };
+  for (let step = 16; step > .1; step /= 2)
+    for (let n = 0; n < 30; n++)
+      for (let i = 0; i < 3; i++)
+        for (const d of [step, -step]) {
+          const before = dist(); a[i] += d;
+          if (dist() >= before) a[i] -= d;
+        }
+  POSES.ok.thumb = a;
+})();
+
+// ---------- RENDERING ----------
+const svg = document.getElementById("stage");
+const el = (name, attrs, parent) => {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  parent && parent.appendChild(n);
+  return n;
+};
+const hand = el("g", {}, svg), skinG = el("g", {}, hand), boneG = el("g", {"pointer-events":"none"}, hand);
+const line = (p, q, color, width, parent) => el("line", {x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:color,"stroke-width":width,"stroke-linecap":"round"}, parent);
+
+function gradient(id, from, to, stops, parent) {
+  const g = el("linearGradient", {id, gradientUnits:"userSpaceOnUse", x1:from[0], y1:from[1], x2:to[0], y2:to[1]}, parent);
+  stops.forEach(([offset, color]) => el("stop", {offset, "stop-color":color}, g));
+  return `url(#${id})`;
+}
+function digit(id, pts, widths, parent, nail) {
+  const g = el("g", {}, parent), base = pts[0];
+  // aim the gradient from the knuckle toward the joint farthest from it
+  const far = pts.reduce((m, p) => Math.hypot(p[0]-base[0], p[1]-base[1]) > Math.hypot(m[0]-base[0], m[1]-base[1]) ? p : m);
+  const fill = gradient(id, base, far, [[0, MID], [1, TIP]], g);
+  // soft shadow instead of an outline, so overlapping fingers stay readable
+  const shadow = el("g", {opacity:.2, transform:"translate(0 2)"}, g);
+  for (let i = 0; i < 3; i++) line(pts[i], pts[i+1], SHADE, widths[i] + 4, shadow);
+  for (let i = 0; i < 3; i++) line(pts[i], pts[i+1], fill, widths[i], g);
+  if (nail) {
+    const [a, b] = [pts[2], pts[3]], w = widths[2];
+    const angle = Math.atan2(b[0] - a[0], a[1] - b[1]) / RAD;
+    const len = Math.max(Math.hypot(b[0] - a[0], b[1] - a[1]), 14);
+    el("rect", {x:-w * .28, y:-len * .25, width:w * .56, height:len * .62 + w * .1, rx:w * .26,
+      fill:gradient(id + "-nail", [0, -len * .25], [0, len * .5], [[0, "#fff1ee"], [1, "#f29a98"]], g),
+      transform:`translate(${b[0]} ${b[1]}) rotate(${angle})`}, g);
+  }
+}
+const PALM = "M148 228 Q180 205 214 213 Q260 220 282 250 Q286 300 250 352 L246 420 L158 420 L154 356 Q128 325 136 285 Q142 255 148 228 Z";
+
+let flip = 1, side = 1;   // 1 = front (palm), -1 = back
+function render(state) {
+  const joints = {};
+  for (const n of NAMES) joints[n] = fingerJoints(FINGERS[n], state[n]);
+  const tj = thumbJoints(state.thumb);
+  hand.setAttribute("transform", `translate(200 0) scale(${flip} 1) translate(-200 0) rotate(${state.rot} ${WRIST[0]} ${WRIST[1] - 60})`);
+  skinG.textContent = ""; boneG.textContent = "";
+
+  const back = flip < 0;
+  const palm = () => el("path", {d:PALM, fill:gradient("palm", [160, 210], [250, 420], [[0, MID], [1, DEEP]], skinG)}, skinG);
+  const finger = n => digit(n, joints[n], FINGERS[n].w, skinG, back && state[n][1] < .3);
+  const thumb = () => digit("thumb", tj, THUMB.w, skinG, back);
+
+  if (back) {
+    // seen from behind: thumb and curled fingers are hidden by the palm
+    thumb();
+    NAMES.forEach(finger);
+    palm();
+    for (const n of NAMES) {
+      const [x, y] = FINGERS[n].base, w = FINGERS[n].w[0], curl = state[n][1];
+      el("ellipse", {cx:x, cy:y + 6 - curl * 6, rx:w * .46, ry:w * (.2 + curl * .26),
+        fill:gradient(n + "-knuckle", [x, y - w * .4], [x, y + w * .5], [[0, TIP], [1, MID]], skinG),
+        opacity:.45 + curl * .55}, skinG);
+    }
+  } else {
+    // seen from the front: open fingers behind the palm, curled ones in front
+    for (const n of NAMES) if (state[n][1] <= .3) finger(n);
+    palm();
+    for (const n of NAMES) if (state[n][1] > .3) finger(n);
+    thumb();
+  }
+
+  const chains = [...NAMES.map(n => joints[n]), tj];
+  for (const c of chains) {
+    line(WRIST, c[0], "#2f6fed", 3, boneG);
+    for (let i = 0; i < 3; i++) line(c[i], c[i+1], "#2f6fed", 3, boneG);
+    c.forEach(p => el("circle", {cx:p[0],cy:p[1],r:5,fill:"#fff",stroke:"#2f6fed","stroke-width":2.5}, boneG));
+  }
+  el("circle", {cx:WRIST[0],cy:WRIST[1],r:8,fill:"#e5484d"}, boneG);
+}
+
+// ---------- ANIMATION: interpolate joint parameters, not pixels ----------
+const clone = p => JSON.parse(JSON.stringify(p));
+let current = clone(POSES.open), name = "open", last = performance.now(), since = 0;
+const $ = id => document.getElementById(id);
+
+function setPose(n) {
+  name = n; since = 0;
+  for (const b of $("buttons").children) b.setAttribute("aria-pressed", b.dataset.pose === n);
+}
+const mix = (a, b, k) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : a + (b - a) * k;
+
+function tick(now) {
+  const dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now; since += dt;
+  const k = 1 - Math.exp(-dt * $("speed").value), target = POSES[name];
+  for (const key in current) current[key] = mix(current[key], target[key], k);
+
+  const frame = clone(current), t = now / 1000;
+  if (name === "wave") {
+    frame.rot += Math.sin(t * 7) * 18;
+    NAMES.forEach((n, i) => frame[n][1] += .07 * (1 + Math.sin(t * 7 - i * .8)));
+  }
+  flip += (side - flip) * (1 - Math.exp(-dt * $("speed").value));
+  render(frame);
+  if ($("auto").checked && since > 1.6) {
+    const keys = Object.keys(POSES);
+    setPose(keys[(keys.indexOf(name) + 1) % keys.length]);
+  }
+  requestAnimationFrame(tick);
+}
+
+const LABELS = { open:"✋ Open", closed:"✊ Closed", wave:"👋 Wave", thumbsUp:"👍 Thumb up", thumbsDown:"👎 Thumb down",
+  peace:"✌️ Peace", point:"☝️ Point", ok:"👌 OK", rock:"🤘 Rock", callMe:"🤙 Call me" };
+for (const key in POSES) {
+  const b = document.createElement("button");
+  b.textContent = LABELS[key]; b.dataset.pose = key; b.onclick = () => setPose(key);
+  $("buttons").appendChild(b);
+}
+for (const [id, value] of [["front", 1], ["back", -1]])
+  $(id).onclick = () => {
+    side = value;
+    $("front").setAttribute("aria-pressed", value === 1);
+    $("back").setAttribute("aria-pressed", value === -1);
+  };
+$("skin").onchange = e => skinG.style.display = e.target.checked ? "" : "none";
+$("bones").onchange = e => boneG.style.display = e.target.checked ? "" : "none";
+boneG.style.display = $("bones").checked ? "" : "none";
+setPose("open");
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

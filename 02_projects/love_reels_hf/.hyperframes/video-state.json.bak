@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "historyId": "2eabead8-d483-4e46-927f-cdaf174badd8",
+  "currentRevision": "2e68a00b-c528-4837-92a2-fa127366b395",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "d2aa71ffe07eb5c76d62bf2460ff3bd4f5ef64500cb6e62904ad54782d5372bf",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/d2/d2aa71ffe07eb5c76d62bf2460ff3bd4f5ef64500cb6e62904ad54782d5372bf"
+    },
+    "CLAUDE.md": {
+      "hash": "07f386a1f57ddf0151f7578622270444559299dbe427689da49b6da4a99119b1",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/07/07f386a1f57ddf0151f7578622270444559299dbe427689da49b6da4a99119b1"
+    },
+    "STORYBOARD.md": {
+      "hash": "ac70c902adc0fccfbd469d9dc2b27fc6c64293fe505369d293fae9e2c8365929",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/ac/ac70c902adc0fccfbd469d9dc2b27fc6c64293fe505369d293fae9e2c8365929"
+    },
+    "assets/img/room.jpg": {
+      "hash": "ab7e81865babbbcf02f04416cbdaa428ec948053ebd56da28a67b74994ad3be1",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/ab/ab7e81865babbbcf02f04416cbdaa428ec948053ebd56da28a67b74994ad3be1"
+    },
+    "compositions/love.html": {
+      "hash": "0907263623be22da8c371b4c5c680c0930129e05bc62fcdecd2bb7ff20655062",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/09/0907263623be22da8c371b4c5c680c0930129e05bc62fcdecd2bb7ff20655062"
+    },
+    "compositions/love.js": {
+      "hash": "364d3a2dd65d3b9384de47185e82e77b3622aae965544bd5feee80d26ce486fd",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/36/364d3a2dd65d3b9384de47185e82e77b3622aae965544bd5feee80d26ce486fd"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "59a82a3d78a4831d214f7031acba6b8a9fc6c5d320a0c2d6aba0e8b1e62229d3",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/59/59a82a3d78a4831d214f7031acba6b8a9fc6c5d320a0c2d6aba0e8b1e62229d3"
+    },
+    "meta.json": {
+      "hash": "0e26a19fd4a1d4a593e1ca9e78b564cbb6f4029504955fa7605dc4ec32b2b665",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/0e/0e26a19fd4a1d4a593e1ca9e78b564cbb6f4029504955fa7605dc4ec32b2b665"
+    },
+    "package.json": {
+      "hash": "3afe8dd1191274c08c178c1b26399035dba29884dd0359609d67e495bda2d50f",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/3a/3afe8dd1191274c08c178c1b26399035dba29884dd0359609d67e495bda2d50f"
+    },
+    "love_reels.mp4": {
+      "hash": "64a1728595d23c0355d5f211cf0e292eb7e421388d847c1dc03df587b0d992ca",
+      "content": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/64/64a1728595d23c0355d5f211cf0e292eb7e421388d847c1dc03df587b0d992ca"
+    }
+  },
+  "revisions": {
+    "0cdcfe73-bee1-4ed6-afd3-23fdcff25afd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798281077548,
+      "endedAt": 1798281077549,
+      "files": {
+        "compositions/love.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/ce/ce16f2493bac3deea8a5a7404f69129017540baf2d6c19240b171a58373ff6f3",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/fc/fc710c639e183a520b6d43e3049bc5c5b63d3ee134faa62ae8a850f6d8cde8d8"
+        }
+      }
+    },
+    "3fc43006-aead-44d1-8704-b50026e9fd55": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798281098524,
+      "endedAt": 1798281098524,
+      "files": {
+        "compositions/love.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/fc/fc710c639e183a520b6d43e3049bc5c5b63d3ee134faa62ae8a850f6d8cde8d8",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/6c/6ccd68349ba1159ec0090fe3932fe1e7a3c3a06ba9ccc87e738a0e740476ee61"
+        }
+      }
+    },
+    "2febb472-c2c9-48ea-ac52-daa142b8f804": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798281159186,
+      "endedAt": 1798281159187,
+      "files": {
+        "compositions/love.js": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/5d/5db90d14cc76460c6abcba7db854ee34e5b86b3d1e4a7175b937bfd523bcde29",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/36/366a176025f3bb82c3ff4bde1eb2436f3b0efb5111aaa5b6fa3ef7586b3f6a1f"
+        }
+      }
+    },
+    "ba504c1a-738f-4869-b296-06866df7631c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798281473532,
+      "endedAt": 1798281473535,
+      "files": {
+        "assets/gsap.min.js": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+          "after": null
+        },
+        "compositions/love.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/6c/6ccd68349ba1159ec0090fe3932fe1e7a3c3a06ba9ccc87e738a0e740476ee61",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/3a/3a32036e21fc2f4915106949e9c5538af1ba4ad54fb23f336543794e9ba73252"
+        },
+        "compositions/love.js": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/36/366a176025f3bb82c3ff4bde1eb2436f3b0efb5111aaa5b6fa3ef7586b3f6a1f",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/36/364d3a2dd65d3b9384de47185e82e77b3622aae965544bd5feee80d26ce486fd"
+        },
+        "index.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/ff/ff26f3ae52243aa091aa88ece865900c8cb26bf87b06aea72a5a22f9ffe73af4",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/9d/9d2e1c023e6a1ffcf9abd4ef1688213e5a097ed5077c409b9e94f05f0525e120"
+        },
+        "love_reels.mp4": {
+          "before": null,
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/64/64a1728595d23c0355d5f211cf0e292eb7e421388d847c1dc03df587b0d992ca"
+        }
+      }
+    },
+    "3f83a395-0d0d-4c5e-a20f-eebdc014b0c2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798284078060,
+      "endedAt": 1798284078061,
+      "files": {
+        "AGENTS.md": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/35/3589ac54917023efa35bbcf39f00800ce74741f8797f02ea1050400c4825f6d4",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/d2/d2aa71ffe07eb5c76d62bf2460ff3bd4f5ef64500cb6e62904ad54782d5372bf"
+        }
+      }
+    },
+    "2e68a00b-c528-4837-92a2-fa127366b395": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "Element ids",
+      "startedAt": 1798284078449,
+      "endedAt": 1798284078449,
+      "files": {
+        "compositions/love.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/3a/3a32036e21fc2f4915106949e9c5538af1ba4ad54fb23f336543794e9ba73252",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/09/0907263623be22da8c371b4c5c680c0930129e05bc62fcdecd2bb7ff20655062"
+        },
+        "index.html": {
+          "before": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/9d/9d2e1c023e6a1ffcf9abd4ef1688213e5a097ed5077c409b9e94f05f0525e120",
+          "after": "/Users/jati/.cache/hyperframes/history/2eabead8-d483-4e46-927f-cdaf174badd8/blobs/59/59a82a3d78a4831d214f7031acba6b8a9fc6c5d320a0c2d6aba0e8b1e62229d3"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+      "id": "248aa148-c4ba-44b6-b1ec-f620b851c29b"
+    },
+    "revisions": {
+      "0cdcfe73-bee1-4ed6-afd3-23fdcff25afd": [
+        {
+          "id": "9335d8e6-2d6e-4845-b53a-fed033810719",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798281081240,
+          "contentHash": "f05b96a379f8982921160eb555b5e18aae8ec8ecb76c048afef3e19c364d5005",
+          "revision": "0cdcfe73-bee1-4ed6-afd3-23fdcff25afd",
+          "inputFingerprint": "e8aa0a9a44d9ddb552329e7ad4318e9fbf2313e0454fd36bd37f1772ca5e46c4",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        }
+      ],
+      "3fc43006-aead-44d1-8704-b50026e9fd55": [
+        {
+          "id": "7588f99d-ab6e-4659-84e5-65ade8c66efe",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798281101513,
+          "contentHash": "75fa20c2e7c024eb6906023b8c65f02987eac771d7ffe0562017aed6596917b8",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        }
+      ],
+      "ba504c1a-738f-4869-b296-06866df7631c": [
+        {
+          "id": "248aa148-c4ba-44b6-b1ec-f620b851c29b",
+          "scope": "project",
+          "report": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/checks/248aa148-c4ba-44b6-b1ec-f620b851c29b.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798281477127,
+          "contentHash": "75fa20c2e7c024eb6906023b8c65f02987eac771d7ffe0562017aed6596917b8",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "99249313-55cd-44bc-92fa-1bf9e214ed5f",
+        "scope": "project",
+        "report": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/checks/99249313-55cd-44bc-92fa-1bf9e214ed5f.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798281052130,
+        "contentHash": "b9d627b1b12e1961738afac1743fe79646278545620c2f70f29dea44fa0009b3",
+        "revision": null,
+        "inputFingerprint": "16e9085853f37efdee7f3ca6f8da5a59cbfabaff4cf0625267e66449e2368a1e",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "5bee8f16-ea20-4256-ae69-b85cb4a3f683",
+        "scope": "project",
+        "report": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/checks/5bee8f16-ea20-4256-ae69-b85cb4a3f683.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798281068207,
+        "contentHash": "b9d627b1b12e1961738afac1743fe79646278545620c2f70f29dea44fa0009b3",
+        "revision": null,
+        "inputFingerprint": "16e9085853f37efdee7f3ca6f8da5a59cbfabaff4cf0625267e66449e2368a1e",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+      "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-5"
+    },
+    "revisions": {
+      "3fc43006-aead-44d1-8704-b50026e9fd55": [
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-0",
+          "time": 2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "253f35cd6cfadc1753066cadc2aad10b05914903fad0dec3e542e6ac8c63830f",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        },
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-1",
+          "time": 5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "f32deef10c7c2a7d68f4f08126a81a49481a4977f6169fffd7ff494097255ba8",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        },
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-2",
+          "time": 8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "33a26fa896cb1a12957613644582a1835064256a7ee9f299852f59bcf573ed05",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        },
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-3",
+          "time": 11,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "a5e1b02cd09dc86bddd757c2ec48424422652261158a695fa4303f22a776791f",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        },
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-4",
+          "time": 13.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "301ae8b179254034649665a5fd2ff3c2a4235550b45ae34f255d64d0c3474856",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        },
+        {
+          "scope": "full",
+          "id": "fc72c6d5-d26a-471a-93a4-032d5bd5e7e8-5",
+          "time": 14.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281104443,
+          "contentHash": "e572148d824abd5be269bd02feb27f31565189f9294ee3384bb1353015f89e70",
+          "revision": "3fc43006-aead-44d1-8704-b50026e9fd55",
+          "inputFingerprint": "5dd7de988aa5963e2bc47cc656bff734033988205ab159eacb517a46d39b8d13",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ac7a3144-1be3-4714-9ad1-8b9c4d4ef907"
+        }
+      ],
+      "2febb472-c2c9-48ea-ac52-daa142b8f804": [
+        {
+          "scope": "full",
+          "id": "bbc39e21-acbc-4ea7-8631-f4aa2c2c2bd3-0",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/82a19b12-01c1-4529-9626-d1cc9a977186/frame-00-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281160861,
+          "contentHash": "745191a57c955ddb6b1a006686474ff6f98bcebfe581e5f97fea03e60ce916b1",
+          "revision": "2febb472-c2c9-48ea-ac52-daa142b8f804",
+          "inputFingerprint": "4d327f2d77ec0e39ee4b2fcc73a834ea4a9427cb7ef6271d84fd5e7bc386827d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bbc39e21-acbc-4ea7-8631-f4aa2c2c2bd3-1",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/82a19b12-01c1-4529-9626-d1cc9a977186/frame-01-at-8s.png",
+          "time": 8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281160861,
+          "contentHash": "65f12db7a6973cca7dc9885f24f0c303631f8dc8ac79be48cb861b4fe086fa89",
+          "revision": "2febb472-c2c9-48ea-ac52-daa142b8f804",
+          "inputFingerprint": "4d327f2d77ec0e39ee4b2fcc73a834ea4a9427cb7ef6271d84fd5e7bc386827d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bbc39e21-acbc-4ea7-8631-f4aa2c2c2bd3-2",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/82a19b12-01c1-4529-9626-d1cc9a977186/frame-02-at-14.75s.png",
+          "time": 14.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281160861,
+          "contentHash": "19cc20e7e57e431863c2636b1a76672ba66962d9eb8a77e5c6d0d30b93284f43",
+          "revision": "2febb472-c2c9-48ea-ac52-daa142b8f804",
+          "inputFingerprint": "4d327f2d77ec0e39ee4b2fcc73a834ea4a9427cb7ef6271d84fd5e7bc386827d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "ba504c1a-738f-4869-b296-06866df7631c": [
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-0",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-00-at-2s.png",
+          "time": 2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "253f35cd6cfadc1753066cadc2aad10b05914903fad0dec3e542e6ac8c63830f",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-1",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-01-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "745191a57c955ddb6b1a006686474ff6f98bcebfe581e5f97fea03e60ce916b1",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-2",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-02-at-8s.png",
+          "time": 8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "65f12db7a6973cca7dc9885f24f0c303631f8dc8ac79be48cb861b4fe086fa89",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-3",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-03-at-11s.png",
+          "time": 11,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "29e0aa99a993a696e02d319f07e04784a1644865009955e7312ffabe6a1fb310",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-4",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-04-at-13.5s.png",
+          "time": 13.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "d5904a9d8ae00d64fcb71b3d643077ef5750dfedc6b1b1866ab7e2362f48dbbb",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "656c33f7-9e5f-4173-925a-6e2e91ff3b6b-5",
+          "image": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/.hyperframes/artifacts/snapshots/21175f51-38fa-41ce-9bc9-32459b4cc217/frame-05-at-14.75s.png",
+          "time": 14.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798281485794,
+          "contentHash": "7cf5180ac6704bcc6a0ce5a43e963d3be5e700f289b7d486efe4aab1f18bfd35",
+          "revision": "ba504c1a-738f-4869-b296-06866df7631c",
+          "inputFingerprint": "f07ca066c23145c9655ff419e6d95afd1ede4d8b0c93d73c188e54f9fb5f30f8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "a5f62e75-2a7d-44e4-a94e-14f1654099da",
+      "completedAt": 1798281537637,
+      "output": "/Users/jati/Movies/Animation v1/02_projects/love_reels_hf/renders/love_reels_hf_2026-12-26_17-38-26.mp4",
+      "status": "completed",
+      "revision": "ba504c1a-738f-4869-b296-06866df7631c"
+    },
+    "retainedRevisions": [
+      "ba504c1a-738f-4869-b296-06866df7631c",
+      "2febb472-c2c9-48ea-ac52-daa142b8f804"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

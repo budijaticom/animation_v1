@@ -1,0 +1,235 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Nunito", sans-serif;
+      background: #bfe3d6;
+    }
+    #ml-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    #ml-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    /* cat cards: real layout, no collision math */
+    .ml-card {
+      position: absolute;
+      width: 244px;
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 18px 18px 0 18px;
+      box-shadow: 0 8px 24px rgba(34, 51, 92, 0.18);
+    }
+    .ml-card img {
+      width: 208px;
+      height: 208px;
+      object-fit: contain;
+      display: block;
+    }
+    .ml-card-label {
+      margin: 14px -18px 0 -18px;
+      background: var(--mustard);
+      color: var(--ink);
+      border-radius: 0 0 24px 24px;
+      font-size: 30px;
+      font-weight: 900;
+      text-align: center;
+      padding: 10px 0 12px 0;
+    }
+    #ml-card-a { left: 640px; top: 330px; }
+    #ml-card-b { left: 640px; top: 660px; }
+    #ml-card-c { left: 615px; top: 495px; }
+    #ml-predict { left: 560px; top: 400px; }
+    .ml-chip {
+      position: absolute;
+      background: var(--mustard);
+      color: var(--ink);
+      border-radius: 44px;
+      font-size: 36px;
+      font-weight: 900;
+      padding: 16px 40px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(34, 51, 92, 0.16);
+    }
+    .ml-chip.mint { background: var(--mint); }
+    #ml-chip-photos { left: 290px; top: 230px; }
+    #ml-chip-find { left: 389px; top: 673px; }
+    #ml-chip-adjust { left: 400px; top: 823px; }
+    #ml-chip-better { left: 415px; top: 973px; }
+    #ml-chip-sure { left: 517px; top: 763px; }
+    /* bubbles: fixed screen space, top of safe band */
+    .ml-bubble {
+      position: absolute;
+      top: 380px;
+      max-width: 800px;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 60px;
+      font-size: 44px;
+      font-weight: 900;
+      padding: 28px 48px;
+      line-height: 1.2;
+      box-shadow: 0 10px 30px rgba(34, 51, 92, 0.2);
+      z-index: 60;
+    }
+    .ml-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -26px;
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-top: 28px solid var(--cream);
+    }
+    #ml-bub-1 { left: 120px; }
+    #ml-bub-1::after { left: 130px; }
+    #ml-bub-2 { right: 120px; }
+    #ml-bub-2::after { right: 130px; }
+    #ml-bub-3 { left: 120px; }
+    #ml-bub-3::after { left: 130px; }
+    #ml-bub-4 { right: 120px; }
+    #ml-bub-4::after { right: 130px; }
+    /* caption: bottom of the safe band */
+    #ml-caption {
+      position: absolute;
+      left: 120px;
+      top: 1000px;
+      width: 840px;
+      background: var(--ink);
+      border-radius: 48px;
+      text-align: center;
+      padding: 34px 20px 30px 20px;
+      z-index: 60;
+      opacity: 0;
+    }
+    #ml-caption .big {
+      color: var(--cream);
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    #ml-caption .sub {
+      color: var(--mint);
+      font-size: 34px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    /* rig / procedural hosts */
+    #ml-woman, #ml-kid {
+      position: absolute;
+      z-index: 30;
+    }
+    #ml-woman svg, #ml-kid svg { display: block; }
+    #ml-robo {
+      position: absolute;
+      z-index: 25;
+      filter: drop-shadow(0 10px 18px rgba(34, 51, 92, 0.22));
+    }
+    #ml-robo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    #ml-net {
+      position: absolute;
+      z-index: 20;
+    }
+    /* vignette, decorative */
+    #ml-vig {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 58%, rgba(11,22,38,0.34) 100%);
+      pointer-events: none;
+      z-index: 55;
+    }
+    #ml-progress {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 1840px;
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.35);
+      z-index: 60;
+    }
+    #ml-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 6px;
+      background: var(--mustard);
+    }
+  </style>
+  <div id="root" data-composition-id="ml" data-width="1080" data-height="1920">
+    <div id="ml-camera" data-layout-allow-overflow>
+      <img id="ml-bg" src="assets/img/room.jpg" alt="" />
+
+      <div id="ml-card-a" class="ml-card" data-layout-ignore>
+        <img src="assets/img/cat.png" alt="cat photo" />
+        <div class="ml-card-label">cat</div>
+      </div>
+      <div id="ml-card-b" class="ml-card" data-layout-ignore>
+        <img src="assets/img/cat.png" alt="cat photo" />
+        <div class="ml-card-label">cat</div>
+      </div>
+      <div id="ml-card-c" class="ml-card" data-layout-ignore>
+        <img src="assets/img/cat.png" alt="cat photo" />
+        <div class="ml-card-label">cat</div>
+      </div>
+
+      <div id="ml-predict" class="ml-card" data-layout-ignore>
+        <img src="assets/img/cat.png" alt="cat photo" />
+        <div class="ml-card-label">cat? &#10003;</div>
+      </div>
+
+      <svg id="ml-net" width="560" height="560" viewBox="-130 -130 260 260" data-layout-ignore></svg>
+
+      <div id="ml-robo" data-layout-ignore>
+        <img src="assets/img/robot.png" alt="robot buddy" />
+      </div>
+      <div id="ml-woman" data-layout-ignore></div>
+      <div id="ml-kid" data-layout-ignore></div>
+    </div>
+
+    <div id="ml-vig" data-layout-ignore></div>
+
+    <div id="ml-bub-1" class="ml-bubble">Hi! Meet my robot buddy</div>
+    <div id="ml-bub-2" class="ml-bubble">Step 1 &#8212; lots of examples!</div>
+    <div id="ml-bub-3" class="ml-bubble">Step 2 &#8212; it finds patterns</div>
+    <div id="ml-bub-4" class="ml-bubble">Step 3 &#8212; it can guess!</div>
+
+    <div id="ml-chip-photos" class="ml-chip mint">+10 000 photos</div>
+    <div id="ml-chip-find" class="ml-chip mint">finds patterns</div>
+    <div id="ml-chip-adjust" class="ml-chip">adjusts itself</div>
+    <div id="ml-chip-better" class="ml-chip">gets better &#10003;</div>
+    <div id="ml-chip-sure" class="ml-chip">&#8220;I am 97% sure: CAT&#8221;</div>
+
+    <div id="ml-caption">
+      <div class="big">DATA &#8594; PATTERNS</div>
+      <div class="sub">that is machine learning</div>
+    </div>
+
+    <div id="ml-progress" data-layout-ignore><div id="ml-progress-fill"></div></div>
+  </div>
+
+  <script src="assets/rigs/hand.js"></script>
+  <script src="assets/rigs/man_hair.js"></script>
+  <script src="assets/rigs/woman_hair.js"></script>
+  <script src="assets/rigs/reference_adult.js"></script>
+  <script src="assets/rigs/reference_kid.js"></script>
+  <script src="compositions/ml.js"></script>
+</template>

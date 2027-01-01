@@ -1,0 +1,1031 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#ml-camera\" for scale, x, y between 10.20s and 10.90s.",
+        "selector": "#ml-camera",
+        "dataAttributes": {},
+        "sourceFile": "/Users/jati/Movies/Animation v1/02_projects/ml_reels_hf/compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 9,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 9.167,
+        "selector": "#ml-chip-find",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 283.48,
+          "bottom": 24.5,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "containerSelector": "#ml-chip-adjust",
+        "text": "finds patterns",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 10.125,
+        "occurrences": 21,
+        "heldMs": 2375,
+        "times": [
+          7.75,
+          7.875,
+          8,
+          8.125,
+          8.25,
+          8.375,
+          8.5,
+          8.625,
+          8.75,
+          8.875,
+          9,
+          9.125,
+          9.167,
+          9.25,
+          9.375,
+          9.5,
+          9.625,
+          9.75,
+          9.875,
+          10,
+          10.125
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 9.167,
+        "selector": "#ml-chip-adjust",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 265.73,
+          "bottom": 24.5,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "containerSelector": "#ml-chip-better",
+        "text": "adjusts itself",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "firstSeen": 8.375,
+        "lastSeen": 10.125,
+        "occurrences": 16,
+        "heldMs": 1750,
+        "times": [
+          8.375,
+          8.5,
+          8.625,
+          8.75,
+          8.875,
+          9,
+          9.125,
+          9.167,
+          9.25,
+          9.375,
+          9.5,
+          9.625,
+          9.75,
+          9.875,
+          10,
+          10.125
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 7.5,
+        "selector": "#ml-camera",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -720,
+          "top": -7.5,
+          "right": 900,
+          "bottom": 2872.5,
+          "width": 1620,
+          "height": 2880
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 720,
+          "top": 7.5,
+          "bottom": 952.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": -720,
+          "y": -7.5,
+          "width": 1620,
+          "height": 2880
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 14.967,
+        "occurrences": 10,
+        "heldMs": 800.0000000000007,
+        "times": [
+          0.833,
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167,
+          14.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 7.5,
+        "selector": "#ml-chip-find",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -40.5,
+          "right": 323.48,
+          "bottom": 40.5,
+          "width": 323.48,
+          "height": 81
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 40.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": -40.5,
+          "width": 323.48,
+          "height": 81
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 9.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.5,
+          9.167
+        ]
+      },
+      {
+        "selector": "#ml-chip-photos",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 270.52,
+          "height": 24.5
+        },
+        "time": 5.833,
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 310.52,
+          "bottom": 24.5,
+          "width": 270.52,
+          "height": 24.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "+10 000 photos",
+        "message": "<div> \"+10 000 photos\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "selector": "#ml-chip-find",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "time": 7.5,
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 283.48,
+          "bottom": 24.5,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "finds patterns",
+        "message": "<div> \"finds patterns\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.5,
+        "lastSeen": 9.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.5,
+          9.167
+        ]
+      },
+      {
+        "selector": "#ml-chip-adjust",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "time": 9.167,
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 265.73,
+          "bottom": 24.5,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "adjusts itself",
+        "message": "<div> \"adjusts itself\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "selector": "#ml-chip-better",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 230.31,
+          "height": 24.5
+        },
+        "time": 9.167,
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 270.31,
+          "bottom": 24.5,
+          "width": 230.31,
+          "height": 24.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "gets better ✓",
+        "message": "<div> \"gets better ✓\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "selector": "#ml-bub-4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 262.77,
+          "y": 404,
+          "width": 649.23,
+          "height": 60
+        },
+        "time": 10.833,
+        "rect": {
+          "left": 262.77,
+          "top": 404,
+          "right": 912,
+          "bottom": 464,
+          "width": 649.23,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Step 3 — trained! It can guess!",
+        "message": "<div> \"Step 3 — trained! It can guess!\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "selector": "#ml-chip-sure",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 376.56,
+          "height": 24.5
+        },
+        "time": 12.5,
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 416.56,
+          "bottom": 24.5,
+          "width": 376.56,
+          "height": 24.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“I am 97% sure: CAT”",
+        "message": "<div> \"“I am 97% sure: CAT”\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "selector": "div.big",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 265.09,
+          "y": 1044,
+          "width": 549.8,
+          "height": 77
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 265.09,
+          "top": 1044,
+          "right": 814.89,
+          "bottom": 1121,
+          "width": 549.8,
+          "height": 77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DATA → PATTERNS",
+        "message": "<div> \"DATA → PATTERNS\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.967,
+        "occurrences": 2,
+        "heldMs": 800.0000000000007,
+        "times": [
+          14.167,
+          14.967
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#ml-chip-photos",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 40,
+          "top": -24.5,
+          "right": 310.52,
+          "bottom": 24.5,
+          "width": 270.52,
+          "height": 49
+        },
+        "containerSelector": "#root",
+        "text": "+10 000 photos",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 24.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": -24.5,
+          "width": 270.52,
+          "height": 49
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#ml-chip-photos",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -40.5,
+          "right": 350.52,
+          "bottom": 40.5,
+          "width": 350.52,
+          "height": 81
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 40.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": -40.5,
+          "width": 350.52,
+          "height": 81
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#ml-chip-find",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 40,
+          "top": -24.5,
+          "right": 283.48,
+          "bottom": 24.5,
+          "width": 243.48,
+          "height": 49
+        },
+        "containerSelector": "#root",
+        "text": "finds patterns",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 24.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": -24.5,
+          "width": 243.48,
+          "height": 49
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 9.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.5,
+          9.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-find",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 283.48,
+          "bottom": 24.5,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "containerSelector": "#ml-chip-better",
+        "text": "finds patterns",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 15
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 243.48,
+          "height": 24.5
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-adjust",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 40,
+          "top": -24.5,
+          "right": 265.73,
+          "bottom": 24.5,
+          "width": 225.73,
+          "height": 49
+        },
+        "containerSelector": "#root",
+        "text": "adjusts itself",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 24.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": -24.5,
+          "width": 225.73,
+          "height": 49
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-adjust",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 40,
+          "top": 0,
+          "right": 265.73,
+          "bottom": 24.5,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "containerSelector": "#ml-chip-better",
+        "text": "adjusts itself",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 15
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": 0,
+          "width": 225.73,
+          "height": 24.5
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-better",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 40,
+          "top": -24.5,
+          "right": 270.31,
+          "bottom": 24.5,
+          "width": 230.31,
+          "height": 49
+        },
+        "containerSelector": "#root",
+        "text": "gets better ✓",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 24.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": -24.5,
+          "width": 230.31,
+          "height": 49
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-adjust",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -40.5,
+          "right": 305.73,
+          "bottom": 40.5,
+          "width": 305.73,
+          "height": 81
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 40.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": -40.5,
+          "width": 305.73,
+          "height": 81
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#ml-chip-better",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -40.5,
+          "right": 310.31,
+          "bottom": 40.5,
+          "width": 310.31,
+          "height": 81
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 40.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": -40.5,
+          "width": 310.31,
+          "height": 81
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#ml-chip-sure",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 40,
+          "top": -24.5,
+          "right": 416.56,
+          "bottom": 24.5,
+          "width": 376.56,
+          "height": 49
+        },
+        "containerSelector": "#root",
+        "text": "“I am 97% sure: CAT”",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 24.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 40,
+          "y": -24.5,
+          "width": 376.56,
+          "height": 49
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#ml-chip-sure",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -40.5,
+          "right": 456.56,
+          "bottom": 40.5,
+          "width": 456.56,
+          "height": 81
+        },
+        "containerSelector": "#ml > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 40.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/ml.html",
+        "bbox": {
+          "x": 0,
+          "y": -40.5,
+          "width": 456.56,
+          "height": 81
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      }
+    ],
+    "duration": 15,
+    "samples": [
+      0.833,
+      2.5,
+      4.167,
+      5.833,
+      7.5,
+      9.167,
+      10.833,
+      12.5,
+      14.167,
+      14.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 22,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.833,
+      4.167,
+      7.5,
+      10.833,
+      14.167
+    ],
+    "checked": 6,
+    "passed": 6
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 120
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

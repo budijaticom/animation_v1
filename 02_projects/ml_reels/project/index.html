@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Reels — how machine learning works (15s, 9:16)</title>
+<style>
+body{margin:0;background:#101418;color:#dfe6ee;font:14px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px}
+h1{font-size:17px;margin:0}
+#stage{width:378px;height:672px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#000}
+canvas{width:100%;height:100%;display:block;border-radius:18px}
+button{font:600 14px system-ui;padding:8px 18px;border:0;border-radius:20px;background:#2b5fd9;color:#fff;cursor:pointer}
+button.on{background:#c33}
+p{margin:0;color:#8ea0b3;max-width:640px;text-align:center}
+</style></head><body>
+<h1>How machine learning works — 15s reels (9:16)</h1>
+<canvas id="stage" width="720" height="1280"></canvas>
+<p>Woman teaches a small robot friend: data (cat photos) → pattern extraction → trained model predicts. Camera pushes, pans and pulls between scenes; kid pops in for the final beat.</p>
+<div>
+<button id="play">▶ Play</button>
+<button id="rec">● Rekam WebM</button>
+<span id="stat"></span>
+</div>
+<script src="../../../01_assets/lib/engine.js"></script>
+<script src="../../../01_assets/characters/rigs/hand.js"></script>
+<script src="../../../01_assets/characters/rigs/man_hair.js"></script>
+<script src="../../../01_assets/characters/rigs/woman_hair.js"></script>
+<script src="../../../01_assets/characters/rigs/reference_adult.js"></script>
+<script src="../../../01_assets/characters/rigs/reference_kid.js"></script>
+<script src="../../../01_assets/characters/adults.js"></script>
+<script src="../../../01_assets/characters/kids.js"></script>
+<script src="story.js"></script>
+<script>
+'use strict';
+const canvas=document.getElementById('stage');
+const stat=document.getElementById('stat');
+const st=Engine.stage(canvas);
+let playing=false,last=0,rt=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!playing)return;
+  const dt=Math.min(((now||0)-(last||0))/1000||0.016,.1);last=now;
+  rt+=dt;
+  if(rt>=ML.dur){rt=0;ML.tl.reset();}
+  ML.tl.update(rt);
+  ML.tick(dt);
+  st.draw(ML.frame(rt));
+  stat.textContent=rt.toFixed(2)+'s / '+ML.dur+'s';
+}
+document.getElementById('play').onclick=e=>{
+  playing=!playing;e.target.classList.toggle('on',playing);
+  e.target.textContent=playing?'⏸ Pause':'▶ Play';
+  if(playing){rt=0;ML.tl.reset();last=0;}
+};
+document.getElementById('rec').onclick=()=>Engine.record(canvas,document.getElementById('rec'),stat,'ml_reels');
+/* ML.EMBED is injected by the recorder harness (base64 data URIs); previews without it fall back to flat art */
+window.__render=function(t){st.draw(ML.frame(t));};
+requestAnimationFrame(frame);
+</script>
+</body></html>

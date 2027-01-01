@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objects Props Preview</title>
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#eef1f6;color:#1d1e24;padding:16px;max-width:1300px;margin:auto}
+h1{font-size:20px;margin:0 0 10px}
+.small{color:#5a6572;font-size:13px;margin:0 0 14px}
+a{color:#2b5fd9}
+select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #c5ccd8;background:#fff;margin:0 10px 10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+.card{background:#fff;border:1px solid #dfe3ec;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.card.big{transform:scale(1.45);z-index:5;position:relative}
+.card canvas{width:100%;display:block}
+.cap{padding:8px 12px;border-top:1px solid #e7ebf3;display:flex;justify-content:space-between;align-items:center}
+.cap b{font-size:13.5px}
+.cat{color:#5a6572;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+</style></head><body>
+<h1>Object Props (objects.js)</h1>
+<p class="small">Only loads <code>objects.js</code> — light on resources. <a href="birthday_preview.html">Birthday</a> · <a href="animal_side_preview.html">Animals (side)</a> · <a href="animal_front_preview.html">Animals (front)</a> · <a href="objects_preview.html">Objects</a> · <a href="../backgrounds/park_preview.html">Backgrounds</a> · <a href="../characters/kids_preview.html">Kid</a> · <a href="nature_preview.html">Nature</a></p>
+<div>
+ <label class="small">Background</label>
+ <select id="bgF">
+  <option value="#ffffff">white</option>
+  <option value="#bfe6f5">sky</option>
+  <option value="#2E7E96">teal</option>
+  <option value="#1d2430">dark</option>
+ </select>
+</div>
+<div class="grid" id="grid"></div>
+<script src="../lib/engine.js"></script>
+<script src="objects.js"></script>
+<script src="preview.js"></script>
+<script>
+const LIB=[
+ {cat:"objects",name:"clock",scale:.95,dy:58,ground:true,draw:t=>Assets.props.clock(0,0,1,t)},
+ {cat:"objects",name:"bottle",scale:1,dy:58,ground:true,draw:()=>Assets.props.bottle(0,0,"PILL")},
+ {cat:"objects",name:"nightWindow",scale:.72,dy:-52,ground:false,draw:t=>`<g transform="translate(-95 -65)">${Assets.props.nightWindow(0,0,190,130,t)}</g>`},
+ {cat:"objects",name:"moon",scale:1,dy:-8,ground:false,draw:(t,bg)=>Assets.props.moon(0,0,42,bg)},
+ {cat:"objects",name:"heart",scale:.6,dy:52,ground:false,draw:t=>Assets.props.heart(0,0,.6,t,{glow:true,face:true})},
+ {cat:"objects",name:"heart (mini)",scale:.22,dy:-30,ground:false,draw:t=>Assets.props.heart(0,0,.22,t,{face:false})}
+];
+PreviewPage.init({lib:LIB});
+</script>
+</body></html>

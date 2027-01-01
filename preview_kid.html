@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview animasi anak</title>
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#eef1f6;color:#1d1e24;padding:12px;max-width:980px;margin:auto}
+canvas{width:100%;height:auto;border-radius:12px;background:#bfe6f5;display:block}
+h2{font-size:12px;text-transform:uppercase;margin:12px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;padding:8px 13px;border:1px solid #c5ccd8;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#dfe6f2}button.on{background:#2b5fd9;border-color:#2b5fd9;color:#fff}
+#status{margin:8px 0 0}
+</style></head><body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="panel"></div>
+<p id="status">Klik tombol untuk mencoba. Mata mengikuti kursor.</p>
+<script>
+const INK='#14151a', MIRROR='matrix(-1 0 0 1 420 0)';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- state ---------- */
+const S={mood:'senang',pose:{l:'down',r:'down'},loop:null,talkUntil:0,blinkAt:-1,jumpAt:-9,nodAt:-9,shakeAt:-9,look:[0,0]};
+const springs={};
+function spring(name,target,k,d,dt){
+  const s=springs[name]||(springs[name]={x:target,v:0});
+  s.v+=(k*(target-s.x)-d*s.v)*dt; s.x+=s.v*dt; return s.x;
+}
+/* hand poses, written for the left side (the right side is mirrored): x, y, elbow direction */
+const POSES={down:[148,462,1],up:[92,150,-1],wave:[80,170,-1],hips:[146,408,1.05]};
+const BROWS={netral:[0,0],senang:[0,-4],kaget:[0,-10],sedih:[-16,-2],marah:[18,5]};
+
+function step(t,dt){
+  const f={t};
+  const j=t-S.jumpAt, air=(j>.25&&j<.91)?125*4*((j-.25)/.66)*(1-(j-.25)/.66):0;
+  let crouch=(j>=0&&j<.22)?34:(j>=.22&&j<.3)?-8:(j>.89&&j<1.08)?34:0;
+  let lean=0, tilt={netral:0,senang:0,kaget:-3,sedih:7,marah:-3}[S.mood], headDrop=S.mood==='sedih'?6:0;
+  const hand={l:[...POSES[S.pose.l]],r:[...POSES[S.pose.r]]};
+  for(const side of ['l','r']) if(S.pose[side]==='wave'){ hand[side][0]+=36*Math.sin(t*11); hand[side][1]+=8*Math.cos(t*11); }
+  let liftL=0, liftR=0;
+  if(S.loop==='jalan'){
+    const p=t*7.5;
+    liftL=34*Math.max(0,Math.sin(p)); liftR=34*Math.max(0,-Math.sin(p));
+    crouch+=9*Math.abs(Math.cos(p)); lean+=5*Math.sin(p);
+    if(S.pose.l==='down'){hand.l[0]+=30*Math.sin(p); hand.l[1]-=14*Math.abs(Math.sin(p));}
+    if(S.pose.r==='down'){hand.r[0]+=30*Math.sin(p); hand.r[1]-=14*Math.abs(Math.sin(p));}
+  }
+  if(S.loop==='joget'){
+    const p=t*7;
+    lean+=20*Math.sin(p/2); crouch+=16+16*Math.sin(p); tilt+=9*Math.sin(p/2+.6);
+    if(S.pose.l==='down') hand.l=[60,290-90*Math.sin(p/2),1-2*clamp(Math.sin(p/2)*2+.5,0,1)];
+    if(S.pose.r==='down') hand.r=[60,290+90*Math.sin(p/2),1-2*clamp(-Math.sin(p/2)*2+.5,0,1)];
+  }
+  if(t-S.nodAt<1.4) headDrop+=12*Math.max(0,Math.sin((t-S.nodAt)*13));
+  if(t-S.shakeAt<1.3) tilt+=13*Math.sin((t-S.shakeAt)*15);
+
+  for(const side of ['l','r']) ['x','y','b'].forEach((a,i)=>f[side+a]=spring(side+a,hand[side][i],170,19,dt));
+  f.crouch=spring('crouch',crouch,260,24,dt);
+  f.lean=spring('lean',lean,90,13,dt);
+  f.tilt=spring('tilt',tilt,80,12,dt);
+  f.air=air; f.liftL=liftL; f.liftR=liftR;
+  /* follow-through: head lags body, hair lags head, backpack lags torso */
+  const headY=f.crouch-air+headDrop+1.6*Math.sin(t*2.6);
+  f.hy=spring('hy',headY,320,20,dt); f.hx=spring('hx',f.lean,130,13,dt);
+  const hairY=spring('hairY',f.hy,140,7,dt), hairX=spring('hairX',f.hx+f.tilt*2,120,6,dt);
+  f.tuft=clamp((hairX-f.hx-f.tilt*2)*3+(hairY-f.hy)*.8,-28,28)+3*Math.sin(t*2.1);
+  f.flap=clamp((f.hy-hairY)*.9,-22,22);
+  f.pack=clamp((spring('pack',headY,150,9,dt)-headY)*.2,-8,8);
+  f.browR=spring('browR',BROWS[S.mood][0],200,18,dt); f.browY=spring('browY',BROWS[S.mood][1],200,18,dt);
+  f.lookX=spring('lookX',S.look[0],200,26,dt); f.lookY=spring('lookY',S.look[1],200,26,dt);
+  return f;
+}
+
+/* ---------- drawing ---------- */
+const tube=(d,w,fill)=>{const b=`fill="none" stroke-linecap="round" d="${d}"`;
+  return `<path ${b} stroke="${INK}" stroke-width="${w+5}"/><path ${b} stroke="${fill}" stroke-width="${w}"/>`;};
+
+function arm(sx,sy,hx,hy,bend,mirror,open){
+  const dx=hx-sx,dy=hy-sy,dist=Math.hypot(dx,dy)||1;
+  const bulge=(Math.sqrt(Math.max(0,188**2-dist**2))*.55+10)*bend;
+  const cx=(sx+hx)/2-dy/dist*bulge, cy=(sy+hy)/2+dx/dist*bulge;
+  const n=Math.hypot(hx-cx,hy-cy)||1, tx=(hx-cx)/n, ty=(hy-cy)/n;
+  const ang=Math.atan2(ty,tx)*180/Math.PI-90;
+  const hand=open
+    ? [[-8,32],[-3,37],[3,37],[8,31]].map(([x,l])=>tube(`M${x} 12L${x*1.7} ${l}`,7,'#f7c9a4')).join('')+tube('M-10 8L-22 18',8,'#f7c9a4')+'<ellipse cy="12" rx="15" ry="14" fill="#f7c9a4"/>'
+    : `<path fill="#f7c9a4" stroke="${INK}" stroke-width="2.6" d="M-11 0q13-6 23 3q8 13-2 25q-10 11-22 2q-10-9-3-18z"/>`;
+  const g=tube(`M${sx} ${sy}Q${cx} ${cy} ${hx} ${hy}`,29,'#f7f1e5')
+    +`<g transform="translate(${hx+tx*8} ${hy+ty*8}) rotate(${ang})">${hand}</g>`
+    +tube(`M${hx-tx*9} ${hy-ty*9}L${hx-tx*5} ${hy-ty*5}`,27,'#cfc2a8');
+  return mirror?`<g transform="${MIRROR}">${g}</g>`:g;
+}
+const shoe=(x,y)=>`<g transform="translate(${x-184} ${y-632})"><path fill="#fffdf9" stroke="${INK}" stroke-width="2.6" d="M158 632q14-10 40 0q16 6 20 22q4 16-12 16h-52q-12 0-10-14q2-16 14-24z"/><path fill="#f2a52c" d="M176 640q9-4 20 0l-2 8q-8-2-16 0z"/><path fill="#d8d3c8" stroke="${INK}" stroke-width="2.6" d="M147 657q33 8 69 0q4 14-10 14h-50q-12 0-9-14z"/></g>`;
+
+function mouth(t){
+  if(t<S.talkUntil){
+    const op=.15+.85*Math.abs(Math.sin(t*11.6)*Math.cos(t*3.1)), w=14+4*Math.sin(t*11);
+    return `<ellipse cx="210" cy="${233+11*op}" rx="${w}" ry="${2+12*op}" fill="#8f2a22" stroke="${INK}" stroke-width="2.4"/>`;
+  }
+  const M=`fill="#8f2a22" stroke="${INK}" stroke-width="2.4"`;
+  return {
+    netral:`<path ${M} d="M192 232q18 20 36 0q-18 6-36 0z"/>`,
+    senang:`<path ${M} d="M186 227q24 8 48 0q-4 30-24 30t-24-30z"/><path fill="#fffdf8" d="M191 230q19 5 38 0l-2 6q-17 4-34 0z"/>`,
+    kaget:`<ellipse cx="210" cy="243" rx="11" ry="15" ${M}/>`,
+    sedih:'<path fill="none" stroke="#7c241d" stroke-width="4" stroke-linecap="round" d="M192 246q18-18 36 0"/>',
+    marah:`<path fill="#fffdf9" stroke="${INK}" stroke-width="2.4" d="M192 236q18-6 36 0l-3 12q-15-4-30 0z"/>`
+  }[S.mood];
+}
+
+function head(f){
+  const t=f.t, st=`stroke="${INK}" stroke-width="2.6"`;
+  const blink=(t%3.7<.11||t-S.blinkAt<.13)?.08:1;
+  let o='<rect x="194" y="224" width="32" height="38" rx="9" fill="#e2a87f"/>';
+  for(const m of ['',MIRROR]) o+=`<g transform="${m}"><circle cx="154" cy="190" r="18" fill="#f7c9a4" ${st}/><circle cx="154" cy="190" r="9" fill="#d8926a"/></g>`;
+  o+=`<path fill="#f7c9a4" ${st} d="M154 182q0-76 56-76t56 76q0 54-22 78q-15 15-34 15t-34-15q-22-24-22-78z"/>`;
+  o+='<g fill="#ee9a8b" opacity=".55"><ellipse cx="174" cy="216" rx="13" ry="7"/><ellipse cx="246" cy="216" rx="13" ry="7"/></g>';
+  o+=`<path fill="#1d1e24" ${st} d="M148 196q-14-98 62-104q76 6 62 104q-16-38-40-48q-22 14-42 0q-24 8-42 48z"/>`;
+  for(const m of ['',MIRROR]) o+=`<g transform="${m}"><path transform="rotate(${f.flap} 146 164)" fill="#1d1e24" ${st} d="M144 160q-20-8-12 18q-16 4-8 20q14-4 20-18q4-10 0-20z"/></g>`;
+  o+=`<path transform="rotate(${f.tuft} 214 92)" fill="#1d1e24" ${st} stroke-linejoin="round" d="M198 93q8-43 24-39q-4 18 2 39zM218 93q6-33 22-31q-2 16 4 33z"/>`;
+  for(const m of ['',MIRROR]) o+=`<g transform="${m}"><path transform="translate(0 ${f.browY}) rotate(${f.browR} 188 162)" fill="none" stroke="#1d1e24" stroke-width="5" stroke-linecap="round" d="M172 162q16-8 32 0"/></g>`;
+  if(S.mood==='senang'&&(t<S.talkUntil-1||S.pose.l==='wave'||S.pose.r==='wave'||t-S.jumpAt<1.2))
+    o+=`<path fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" d="M175 194q13-17 26 0M219 194q13-17 26 0"/>`;
+  else for(const x of [188,232]){
+    const big=S.mood==='kaget'?1.12:1;
+    o+=`<g transform="translate(${x} 190) scale(${big} ${big*blink})"><ellipse rx="16" ry="18" fill="#fffdf9" stroke="${INK}" stroke-width="1.8"/><g transform="translate(${f.lookX} ${f.lookY})"><circle cy="2" r="9" fill="#3a2a22"/><circle cy="2" r="5.5" fill="#100d0c"/><circle cx="4" cy="-3" r="3.2" fill="#fff"/></g><path fill="none" stroke="${INK}" stroke-width="2.4" d="M-16-14q16-10 32 0"/></g>`;
+  }
+  return o+'<path fill="none" stroke="#c4865d" stroke-width="2.4" d="M210 200q5 7 0 14"/>'+mouth(t);
+}
+
+function character(f){
+  const c=f.crouch,a=f.air,lean=f.lean, hip=460+c-a, sh=282+c-a, nx=210+lean, k=1-a/125*.45, st=`stroke="${INK}" stroke-width="2.6"`;
+  let o=`<ellipse cx="210" cy="672" rx="${105*k}" ry="${14*k}" fill="#000" opacity="${.18*k}"/>`;
+  o+=`<path transform="translate(${lean*.6} ${c-a+f.pack})" fill="#2c2e35" ${st} d="M150 270q60-34 120 0l6 130q-66 26-132 0z"/>`;
+  for(const [side,lift] of [[-1,f.liftL],[1,f.liftR]]){
+    const fx=210+side*30, ankle=632-a-lift, knee=fx+side*(Math.max(0,c)*1.1+lift*.9+3);
+    o+=tube(`M${210+side*23} ${hip}Q${knee} ${(hip+ankle)/2} ${fx} ${ankle}`,30,'#2b2d33')+shoe(fx-6,ankle);
+  }
+  const top=sh-22, bot=hip-16;
+  o+=`<path fill="#f7f1e5" ${st} d="M${nx-52} ${top+10}Q${nx} ${top-14} ${nx+52} ${top+10}C${nx+56} ${top+70} ${268+lean*.2} ${bot-60} 272 ${bot}Q210 ${bot+28} 148 ${bot}C${152+lean*.2} ${bot-60} ${nx-56} ${top+70} ${nx-52} ${top+10}Z"/>`;
+  o+=`<path fill="#cfc2a8" stroke="${INK}" stroke-width="1.6" d="M148 ${bot-4}q62 18 124 0v15q-62 19-124 0z"/>`;
+  o+=`<path fill="#e6dcc8" stroke="${INK}" stroke-width="1.6" d="M${174+lean*.2} ${bot-50}q36 12 72 0l8 28q-44 14-88 0z"/>`;
+  o+=`<path fill="none" stroke="#2c2e35" stroke-width="9" stroke-linecap="round" d="M${nx-35} ${top+12}q-10 46 5 104M${nx+35} ${top+12}q10 46-5 104"/>`;
+  o+=`<path fill="#e6dcc8" ${st} d="M${nx-40} ${top+4}q40-24 80 0q-8 28-40 32q-32-4-40-32z"/>`;
+  o+=`<path fill="none" stroke="${INK}" stroke-width="1.8" d="M${nx-10} ${top+30}l${-2-f.flap*.3} 40M${nx+10} ${top+30}l${2-f.flap*.3} 40"/>`;
+  o+=arm(166+lean,sh,f.lx,f.ly+c*.5-a,f.lb,false,f.ly<260);
+  o+=arm(166-lean,sh,f.rx,f.ry+c*.5-a,f.rb,true,f.ry<260);
+  return o+`<g transform="translate(${f.hx} ${f.hy}) rotate(${f.tilt} 210 252)">${head(f)}</g>`;
+}
+
+const BG='<rect width="1280" height="720" fill="#bfe6f5"/><circle cx="1070" cy="125" r="56" fill="#ffe27a"/><path fill="#fff" d="M175 170a40 40 0 0 1 60-33a53 53 0 0 1 93 7a33 33 0 0 1 13 63H180a23 23 0 0 1-5-37z"/><path fill="#a8d86f" d="M0 533Q333 440 667 533T1280 513V720H0z"/><path fill="#8cc456" d="M0 613Q467 573 1280 620V720H0z"/>';
+
+/* ---------- loop: draw each SVG frame on the canvas, so it can be recorded ---------- */
+const canvas=document.getElementById('stage'), ctx=canvas.getContext('2d');
+let clock=0,last=null,busy=false;
+function frame(now){
+  requestAnimationFrame(frame);
+  let dt=last===null?0:Math.min((now-last)/1000,.1); last=now;
+  let f; do{ const h=Math.min(dt,1/240); clock+=h; dt-=h; f=step(clock,h); }while(dt>1e-6);
+  if(busy) return; busy=true;
+  const img=new Image();
+  img.onload=()=>{ctx.drawImage(img,0,0);busy=false;};
+  img.onerror=()=>{busy=false;};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">${BG}<g transform="translate(640 665) scale(.87) translate(-210 -670)">${character(f)}</g></svg>`);
+}
+requestAnimationFrame(frame);
+canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();
+  S.look=[clamp((e.clientX-r.left-r.width/2)/r.width*16,-5,5),clamp((e.clientY-r.top-r.height*.35)/r.height*12,-5,5)];};
+canvas.onpointerleave=()=>S.look=[0,0];
+
+/* ---------- controls ---------- */
+const hands=(l,r)=>{S.pose={l,r};};
+const talk=s=>{S.talkUntil=clock+s;};
+const jump=()=>{S.jumpAt=clock;};
+const reset=()=>{S.mood='senang';hands('down','down');S.loop=null;S.talkUntil=0;S.jumpAt=S.nodAt=S.shakeAt=-9;};
+
+let recorder=null;
+function record(btn){
+  const status=document.getElementById('status');
+  if(recorder){recorder.stop();return;}
+  if(!window.MediaRecorder||!canvas.captureStream){status.textContent='Browser ini belum bisa merekam. Coba Chrome di komputer.';return;}
+  const type=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  const chunks=[];
+  recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6});
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onerror=()=>{status.textContent='Rekaman gagal: '+recorder.error?.message;recorder=null;btn.textContent='● Rekam';btn.classList.remove('on');};
+  recorder.onstop=()=>{
+    const a=document.createElement('a'), name='anak.'+(type.includes('mp4')?'mp4':'webm');
+    const url=URL.createObjectURL(new Blob(chunks,{type}));
+    a.href=url; a.download=name; a.textContent='Unduh '+name;
+    status.replaceChildren('Rekaman selesai. ',a); a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    recorder=null; btn.textContent='● Rekam'; btn.classList.remove('on');
+  };
+  recorder.start(1000); btn.textContent='■ Berhenti & unduh'; btn.classList.add('on');
+  status.textContent='Sedang merekam. Klik ekspresi dan gerakan seperti sutradara.';
+}
+
+const GROUPS={
+  'Ekspresi':[['Netral',()=>S.mood='netral'],['Senang',()=>S.mood='senang'],['Kaget',()=>S.mood='kaget'],['Sedih',()=>S.mood='sedih'],['Marah',()=>S.mood='marah'],['Kedip',()=>S.blinkAt=clock],['Bicara 3 dtk',()=>talk(3)]],
+  'Tangan':[['Lambai',()=>hands('down','wave')],['Angkat kiri',()=>hands('up','down')],['Angkat kanan',()=>hands('down','up')],['Angkat dua',()=>hands('up','up')],['Di pinggang',()=>hands('hips','hips')],['Turunkan',()=>hands('down','down')]],
+  'Badan':[['Lompat',jump],['Angguk',()=>S.nodAt=clock],['Geleng',()=>S.shakeAt=clock],['Jalan di tempat',()=>S.loop='jalan'],['Joget',()=>S.loop='joget'],['Berhenti',()=>S.loop=null]],
+  'Kombinasi':[['Sapa',()=>{reset();hands('down','wave');talk(2.5);}],['Rayakan',()=>{reset();hands('up','up');jump();}],['Reset',reset]],
+  'Video':[['● Rekam',record]]
+};
+for(const [title,list] of Object.entries(GROUPS)){
+  const h=document.createElement('h2'), row=document.createElement('div'); h.textContent=title; row.className='row';
+  for(const [label,run] of list){const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(b);row.append(b);}
+  document.getElementById('panel').append(h,row);
+}
+</script></body></html>

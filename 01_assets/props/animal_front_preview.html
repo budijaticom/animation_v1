@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animals (Front) Preview</title>
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#eef1f6;color:#1d1e24;padding:16px;max-width:1300px;margin:auto}
+h1{font-size:20px;margin:0 0 10px}
+.small{color:#5a6572;font-size:13px;margin:0 0 14px}
+a{color:#2b5fd9}
+select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #c5ccd8;background:#fff;margin:0 10px 10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+.card{background:#fff;border:1px solid #dfe3ec;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.card.big{transform:scale(1.45);z-index:5;position:relative}
+.card canvas{width:100%;display:block}
+.cap{padding:8px 12px;border-top:1px solid #e7ebf3;display:flex;justify-content:space-between;align-items:center}
+.cap b{font-size:13.5px}
+.cat{color:#5a6572;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+</style></head><body>
+<h1>Animals — Front View (animal_front.js)</h1>
+<p class="small">Only loads <code>animal_front.js</code> — light on resources.
+  <a href="birthday_preview.html">Birthday</a> · <a href="animal_side_preview.html">Animals (side)</a> · <a href="animal_front_preview.html">Animals (front)</a> · <a href="objects_preview.html">Objects</a> · <a href="../backgrounds/park_preview.html">Backgrounds</a> · <a href="../characters/kids_preview.html">Kid</a> · <a href="nature_preview.html">Nature</a></p>
+<div>
+ <label class="small">Background</label>
+ <select id="bgF">
+  <option value="#ffffff">white</option>
+  <option value="#bfe6f5">sky</option>
+  <option value="#2E7E96">teal</option>
+  <option value="#1d2430">dark</option>
+ </select>
+</div>
+<p id="empty" class="small" style="display:none">
+  Add a function to <code>animal_front.js</code> (front-view animals register as <code>&lt;name&gt;Front</code>, e.g. <code>butterflyFront</code>) and one LIB entry below — it will appear here.
+</p>
+<div class="grid" id="grid"></div>
+<script src="../lib/engine.js"></script>
+<script src="animal_front.js"></script>
+<script src="preview.js"></script>
+<script>
+/* Front-view animals (facing the viewer: 2 eyes, both ears visible, symmetric). */
+const LIB=[
+ {cat:'animals',name:'sheepFront',scale:1.8,dy:88,ground:true,draw:t=>Assets.props.sheepFront(0,0,1.8,false,t)},
+ {cat:'animals',name:'birdFront',scale:1.3,dy:-4,ground:false,draw:t=>Assets.props.birdFront(0,0,1.3,'#8FB7D4',t)},
+ {cat:'animals',name:'bearFront',scale:1.6,dy:88,ground:true,draw:t=>Assets.props.bearFront(0,0,1.6,false,t)},
+ {cat:'animals',name:'elephantFront',scale:1.55,dy:88,ground:true,draw:t=>Assets.props.elephantFront(0,0,1.55,false,t)},
+ {cat:'animals',name:'lionFront',scale:1.45,dy:88,ground:true,draw:t=>Assets.props.lionFront(0,0,1.45,false,t)},
+ {cat:'animals',name:'foxFront',scale:1.6,dy:88,ground:true,draw:t=>Assets.props.foxFront(0,0,1.6,false,t)},
+ {cat:'animals',name:'giraffeFront',scale:1.05,dy:88,ground:true,draw:t=>Assets.props.giraffeFront(0,0,1.05,false,t)},
+ {cat:'animals',name:'zebraFront',scale:1.05,dy:88,ground:true,draw:t=>Assets.props.zebraFront(0,0,1.05,false,t)},
+ {cat:'animals',name:'butterflyFront',scale:1.8,dy:-4,ground:false,draw:t=>Assets.props.butterflyFront(0,0,1.8,'#F2A2B8',t,'#E08BA4')},
+ {cat:'animals',name:'pigFront',scale:1.55,dy:88,ground:true,draw:t=>Assets.props.pigFront(0,0,1.55,false,t)},
+ {cat:'animals',name:'rabbitFront',scale:1.5,dy:88,ground:true,draw:t=>Assets.props.rabbitFront(0,0,1.5,false,t)},
+ {cat:'animals',name:'monkeyFront',scale:1.55,dy:88,ground:true,draw:t=>Assets.props.monkeyFront(0,0,1.55,false,t)},
+ {cat:'animals',name:'pandaFront',scale:1.55,dy:88,ground:true,draw:t=>Assets.props.pandaFront(0,0,1.55,false,t)},
+];
+PreviewPage.init({lib:LIB});
+</script>
+</body></html>
